@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopit Grocery Store</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#000501;
+}
+
+header{
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:#1e8449;
+}
+
+.tabs label{
+  padding:15px;
+  color:white;
+  text-align:center;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.tabs label:hover{
+  background:#145a32;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+  display:none;
+}
+
+.content{
+  padding:50px;
+  min-height:75vh;
+  display:none;
+  animation: fade 0.4s ease-in-out;
+}
+
+#tab-login:checked ~ .login,
+#tab-home:checked ~ .home,
+#tab-cart:checked ~ .cart{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.login-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  max-width:900px;
+  margin:auto;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.login-image{
+  background:url("https://images.unsplash.com/photo-1542838132-92c53300491e")
+  center/cover no-repeat;
+}
+
+.login-form{
+  padding:40px;
+}
+
+.login-form input{
+  width:100%;
+  padding:12px;
+  margin-top:16px;
+  border-radius:8px;
+  border:3px solid #ccc;
+}
+
+.login-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 25px;
+  background:#27ae60;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-top:30px;
+}
+
+.product{
+  background:white;
+  padding:20px;
+  text-align:center;
+  border-radius:15px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.product:hover{
+  transform:translateY(-8px);
+}
+
+.product img{
+  width:100%;
+  border-radius:12px;
+}
+
+.product p{
+  color:#27ae60;
+  font-weight:bold;
+}
+
+.buy-btn{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 18px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+}
+
+.buy{ background:#2ecc71; }
+.cancel{ background:#e74c3c; display:none; }
+
+#p-rice:checked ~ .home .rice-card .buy,
+#p-tomato:checked ~ .home .tomato-card .buy,
+#p-milk:checked ~ .home .milk-card .buy,
+#p-apple:checked ~ .home .apple-card .buy{
+  display:none;
+}
+
+#p-rice:checked ~ .home .rice-card .cancel,
+#p-tomato:checked ~ .home .tomato-card .cancel,
+#p-milk:checked ~ .home .milk-card .cancel,
+#p-apple:checked ~ .home .apple-card .cancel{
+  display:inline-block;
+}
+
+.cart-grid{
+  display:grid;
+  gap:15px;
+  max-width:500px;
+}
+
+.cart-item{
+  display:none;
+  background:white;
+  padding:18px 25px;
+  border-radius:10px;
+  grid-template-columns:1fr auto;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+#p-rice:checked ~ .cart .rice,
+#p-tomato:checked ~ .cart .tomato,
+#p-milk:checked ~ .cart .milk,
+#p-apple:checked ~ .cart .apple{
+  display:grid;
+}
+
+footer{
+  background:#1e8449;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Shopit Grocery Store</h1>
+  <p>Fresh • Fast • Affordable</p>
+</header>
+
+<input type="radio" name="tab" id="tab-login" checked>
+<input type="radio" name="tab" id="tab-home">
+<input type="radio" name="tab" id="tab-cart">
+
+<input type="checkbox" id="p-rice">
+<input type="checkbox" id="p-tomato">
+<input type="checkbox" id="p-milk">
+<input type="checkbox" id="p-apple">
+
+<div class="tabs">
+  <label for="tab-login">Login</label>
+  <label for="tab-home">Home</label>
+  <label for="tab-cart">Cart</label>
+</div>
+
+<div class="content login">
+  <div class="login-grid">
+    <div class="login-image"></div>
+    <div class="login-form">
+      <h2>User Login</h2>
+      <label>Email</label>
+      <input type="email" placeholder="Email">
+
+      <label>Password</label>
+      <input type="password" placeholder="Password">
+
+      <label for="tab-home" class="login-btn">Login</label>
+
+    </div>
+  </div>
+</div>
+
+<div class="content home">
+  <h2>Available Products</h2>
+  <div class="product-grid">
+
+    <div class="product rice-card">
+      <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c">
+      <h3>Rice</h3>
+      <p>₹60</p>
+      <label for="p-rice" class="buy-btn buy">Buy Now</label>
+      <label for="p-rice" class="buy-btn cancel">Cancel</label>
+    </div>
+
+    <div class="product tomato-card">
+      <img src="c:\Users\Dell\Downloads\Screenshot_10-2-2026_11752_img.freepik.com.jpeg">
+      <h3>Tomato</h3>
+      <p>₹30</p>
+      <label for="p-tomato" class="buy-btn buy">Buy Now</label>
+      <label for="p-tomato" class="buy-btn cancel">Cancel</label>
+    </div>
+
+    <div class="product milk-card">
+      <img src="c:\Users\Dell\Downloads\download.jfif">
+      <h3>Milk</h3>
+      <p>₹50</p>
+      <label for="p-milk" class="buy-btn buy">Buy Now</label>
+      <label for="p-milk" class="buy-btn cancel">Cancel</label>
+    </div>
+
+    <div class="product apple-card">
+      <img src="c:\Users\Dell\Downloads\Screenshot_10-2-2026_112728_th.bing.com.jpeg">
+      <h3>Apple</h3>
+      <p>₹120</p>
+      <label for="p-apple" class="buy-btn buy">Buy Now</label>
+      <label for="p-apple" class="buy-btn cancel">Cancel</label>
+    </div>
+
+  </div>
+</div>
+
+<div class="content cart">
+  <h2>Your Cart</h2>
+  <div class="cart-grid">
+
+    <div class="cart-item rice">
+      <span>Rice</span>
+      <span>₹60</span>
+    </div>
+
+    <div class="cart-item tomato">
+      <span>Tomato</span>
+      <span>₹30</span>
+    </div>
+
+    <div class="cart-item milk">
+      <span>Milk</span>
+      <span>₹50</span>
+    </div>
+
+    <div class="cart-item apple">
+      <span>Apple</span>
+      <span>₹120</span>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <f1>©Shopit Grocery Store</f1>
+   <p>Fresh • Fast • Affordable</p>
+   <p>email:deepeshgs26@gmail.com</p>
+   <p>Mobile.no:7397187100</p>
+</footer>
+
+</body>
+</html>
